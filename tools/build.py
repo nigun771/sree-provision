@@ -69,6 +69,29 @@ BRANDS = [
     ("Sree Premium", "Our own repacked range", "Own label"),
 ]
 
+IMG_BASE = "https://sreeprovisionstores.weebly.com/uploads/7/5/1/4/75144743/"
+GALLERY = [
+    ("Whole and ground spices", [
+        ("ajawain", "Ajwain"), ("black-cardomom", "Black cardamom"), ("black-pepper-whole", "Black pepper"),
+        ("chinomon-powder", "Cinnamon powder"), ("cloves", "Cloves"), ("dhaniya-powder", "Coriander powder"),
+        ("dhaniya-whole", "Coriander seeds"), ("dry-gingrer-powder", "Dry ginger powder"), ("green-cardomom", "Green cardamom"),
+        ("green-saunf", "Fennel (saunf)"), ("javathri", "Mace (javathri)"), ("jeera", "Cumin (jeera)"),
+        ("kalpasi", "Kalpasi (stone flower)"), ("long-chilly-whole", "Long red chilli"), ("marati-mogu", "Marathi mogu"),
+        ("nutmegs", "Nutmeg"), ("oregano", "Oregano"), ("poppy-seeds-khuskhus", "Poppy seeds (khus khus)"),
+        ("red-chilly-powder", "Red chilli powder"), ("star-anachi-phooh", "Star anise"), ("turmeric-powder", "Turmeric powder"),
+        ("turmeric-whole", "Whole turmeric"), ("wal-melagu-kabab-chini", "Kabab chini (tailed pepper)"),
+        ("white-pepper-powder", "White pepper powder"), ("white-pepper-whole", "White pepper")]),
+    ("Pulses, dals and grams", [
+        ("black-channa", "Black chana"), ("double-beans", "Double beans"), ("green-peas", "Dried green peas"),
+        ("kolu", "Horse gram (kollu)"), ("moong-whole", "Whole moong"), ("motchai", "Field beans (mochai)"),
+        ("orid-dal-white", "White urad dal"), ("red-masoor", "Red masoor dal"), ("tour-dal", "Toor dal"),
+        ("white-peas", "White peas"), ("yellow-moong-dal", "Yellow moong dal")]),
+    ("Dry fruits, nuts and more", [
+        ("dry-figs", "Dried figs"), ("green-pista", "Pistachios"), ("raisins", "Raisins"),
+        ("roasted-peanuts", "Roasted peanuts"), ("water-melon-seeds", "Watermelon seeds"),
+        ("diamond-sugar", "Diamond sugar (kalkandu)"), ("popcorn-makki", "Popcorn maize"), ("rice-flour", "Rice flour")]),
+]
+
 NAV = [("/", "Home"), ("/about/", "About us"), ("/who-we-serve/", "Who we serve"),
        ("/products/", "Our products"), ("/brands/", "Brands"), ("/contact/", "Contact")]
 
@@ -187,6 +210,13 @@ CTA_BAND = f'''<section class="band saff"><div class="wrap ctaband">
 def tile(href, title, text, bg, accent, art):
     return f'''<a class="tile" href="{href}"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="300" fill="{bg}"/><circle cx="225" cy="80" r="85" fill="{accent}"/>{art}<path d="M0 235h300v65H0z" fill="#000" opacity=".22"/></svg><div><h3>{e(title)}</h3><p>{e(text)}</p><span class="go">Learn more</span></div></a>'''
 
+PREMIUM_BAND = """<section class="band premium"><div class="wrap g2" style="align-items:center">
+  <img src="/assets/img/sree-premium-label.png" alt="Sree Premium label: Fine quality, hygienically processed, pure and natural. Since 1993." width="706" height="360" loading="lazy">
+  <div><h2>Sree Premium, our own label</h2>
+  <p class="mute">Spices, pulses and dry fruits cleaned, checked and packed in our own repacking unit, in sizes that suit professional kitchens.</p>
+  <div class="badges" style="margin-top:0"><span class="badge">Fine quality</span><span class="badge">Hygienically processed</span><span class="badge">Pure and natural</span></div>
+  </div></div></section>"""
+
 def home():
     trust = "".join(f"<span>{e(c)}</span>" for c in CLIENTS)
     years = 2026 - BIZ["since"]
@@ -224,6 +254,7 @@ def home():
   </div>
 </div></section>
 
+''' + PREMIUM_BAND + f'''
 <section class="band saff"><div class="wrap nums">
   <div><b>{BIZ['since']}</b>Serving kitchens since</div>
   <div><b>390+</b>Institutional and HORECA clients</div>
@@ -289,10 +320,21 @@ def products():
     cards = "".join(f'<div class="card">{icon(i)}<div><h3>{e(t)}</h3><p>{e(", ".join(items))}</p></div></div>' for i, (t, items) in enumerate(PRODUCTS))
     return page_hero("Our products", "Bulk and catering packs across ten categories. If it is used in a professional kitchen and it is not listed, ask us and we will source it.", "Our products") + f'''
 <section class="band"><div class="wrap cards">{cards}</div></section>
+''' + gallery() + PREMIUM_BAND + f'''
 <section class="band tint"><div class="wrap ctaband">
   <div><h2>Want our current price list?</h2><p class="mute" style="margin:0">Prices change with the market. Message us and we will send today's rates.</p></div>
   <a class="btn dark" href="https://wa.me/{BIZ['wa']}?text={'Hello%20Sree%20Provision%2C%20please%20share%20your%20current%20price%20list.'}" target="_blank" rel="noopener">Get price list on WhatsApp</a>
 </div></section>''' + CTA_BAND
+
+def gallery():
+    out = ['<section class="band" style="border-top:1px solid var(--line)"><div class="wrap"><h2>From our godown</h2><p class="mute" style="max-width:44em">A look at some of the spices, pulses and dry fruits we stock. Ask us for grades, pack sizes and today\'s rates.</p>']
+    for heading, items in GALLERY:
+        figs = "".join(
+            f'<figure><img src="{IMG_BASE}{f}.jpg" alt="{e(n)}" loading="lazy" decoding="async" onerror="this.closest(\'figure\').remove()"><figcaption>{e(n)}</figcaption></figure>'
+            for f, n in items)
+        out.append(f'<h3 style="margin-top:30px">{e(heading)}</h3><div class="gallery">{figs}</div>')
+    out.append('</div></section>')
+    return "".join(out)
 
 def brands():
     cards = "".join(f'<div class="brand"><b>{e(n)}</b><span>{e(d)}</span><br><span class="tag">{e(t)}</span></div>' for n, d, t in BRANDS)
