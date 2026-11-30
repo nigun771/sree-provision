@@ -27,7 +27,7 @@
         <path d="M550 322h44l28 34v34h-72z" fill="#f2a516"/><path d="M558 330h32l20 24h-52z" fill="#b9e3f2"/><path d="M596 330l14 24h-8l-12-20z" fill="#fff" opacity=".5"/>
         <rect x="550" y="370" width="72" height="20" fill="#d38b07"/>
         <rect x="414" y="328" width="118" height="30" rx="4" fill="#0f4a33"/>
-        <text x="473" y="349" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="#fff">SREE PROVISION</text>
+        <text x="473" y="349" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="12.5" fill="#fff">SREE PROVISION</text>
         <g><circle cx="440" cy="394" r="16" fill="#1b1b1b"/><circle cx="440" cy="394" r="7" fill="#c9c9c9"/><circle cx="584" cy="394" r="16" fill="#1b1b1b"/><circle cx="584" cy="394" r="7" fill="#c9c9c9"/></g>
       </g>
     </svg>
