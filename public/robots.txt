@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sree-provision.pages.dev/sitemap.xml
