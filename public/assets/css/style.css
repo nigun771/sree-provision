@@ -64,7 +64,7 @@ a{color:inherit}
 .page-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .page-hero p{color:#cfe3d8;margin:0}
 .crumbs{font-size:14px;color:#cfe3d8;margin-bottom:14px}
-.crumbs a{color:#fff}
+.crumbs a:not(.btn){color:#fff}
 @media(max-width:700px){.page-hero .wrap{grid-template-columns:1fr}}
 
 /* trust */
@@ -162,3 +162,13 @@ details p{margin:10px 0 0;color:var(--mute)}
 /* Sree Premium */
 .premium{background:#f3f8f1}
 .premium img{width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgb(15 74 51/.15)}
+/* form states */
+input[aria-invalid],textarea[aria-invalid]{border-color:var(--red);background:#fff6f5}
+.out.err{background:#fdecea;color:#7a1712;font-weight:600}
+/* tap target sizing */
+.logo{min-height:48px}
+.site-footer li a{display:inline-block;padding-block:6px}
+.crumbs a:not(.btn){display:inline-block;padding-block:4px}
+.info a:not(.btn){display:inline-block;padding-block:4px}
+summary{display:block;padding-block:10px;min-height:44px}
+details{padding-block:6px}
